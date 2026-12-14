@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * FBMQuant Global MCP Server — Zero-Dependency Stdio-to-Streamable-HTTP Bridge (v2.0.1)
+ * FBMQuant Global MCP Server — Zero-Dependency Stdio-to-Streamable-HTTP Bridge (v2.0.2)
  *
  * Bridges stdio-only MCP clients (Claude Desktop, Cursor, Antigravity, Windsurf)
  * directly to FBMQuant Global's Hosted Remote MCP server (https://fbmquant.com/api/mcp),
@@ -38,7 +38,7 @@ async function forwardToRemoteMcp(msg) {
     "Content-Type": "application/json",
     Accept: "application/json, text/event-stream",
     "MCP-Protocol-Version": negotiatedProtocolVersion,
-    "User-Agent": "fbmquant-global-mcp-bridge/2.0.1",
+    "User-Agent": "fbmquant-global-mcp-bridge/2.0.2",
   };
   if (API_KEY) {
     headers.Authorization = `Bearer ${API_KEY}`;
