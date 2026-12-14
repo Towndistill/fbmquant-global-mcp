@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "fbmquant-global": {
+      "url": "https://fbmquant.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_PERSONAL_MCP_TOKEN_OPTIONAL"
+      }
+    }
+  }
+}

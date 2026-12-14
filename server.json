@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "com.fbmquant/global-real-estate",
+  "title": "FBMQuant Global Real Estate Quant MCP",
+  "description": "Official US, Singapore, and UK housing market benchmarks (195 markets), batch screening, and deterministic Buy-vs-Rent / Stamp-Duty / Negotiation underwriting.",
+  "version": "2.0.0",
+  "websiteUrl": "https://fbmquant.com/agents",
+  "repository": {
+    "url": "https://github.com/Towndistill/fbmquant-global-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://fbmquant.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer token (free Personal MCP Token from https://fbmquant.com/agents or Commercial Seat Key). Format: Bearer <token>",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

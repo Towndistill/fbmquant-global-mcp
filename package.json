@@ -1,0 +1,45 @@
+{
+  "name": "@fbmquant/global-mcp",
+  "version": "2.0.0",
+  "description": "FBMQuant Global MCP Server — Hosted Remote MCP (https://fbmquant.com/api/mcp) & zero-dependency stdio bridge for US, Singapore, and UK official real estate benchmarks and deterministic underwriting.",
+  "type": "module",
+  "homepage": "https://fbmquant.com/agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Towndistill/fbmquant-global-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Towndistill/fbmquant-global-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "real-estate",
+    "housing-market",
+    "quantitative-finance",
+    "property-valuation",
+    "claude",
+    "cursor",
+    "ai-agents"
+  ],
+  "bin": {
+    "fbmquant-global-mcp": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "server.json",
+    "smithery.yaml",
+    "examples/"
+  ],
+  "scripts": {
+    "start": "node ./index.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

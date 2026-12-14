@@ -1,0 +1,15 @@
+# Smithery Remote MCP Configuration for FBMQuant Global
+# Hosted Streamable HTTP endpoint: https://fbmquant.com/api/mcp
+startCommand:
+  type: http
+  url: https://fbmquant.com/api/mcp
+  configSchema:
+    type: object
+    properties:
+      apiKey:
+        type: string
+        title: Personal MCP Token or API Seat Key (Optional)
+        description: Optional Bearer token from https://fbmquant.com/agents. Leave empty for Public Evaluation tier (4 pulse periods, 10 screener rows, 20 req/min).
+    required: []
+  exampleConfig:
+    apiKey: ""
