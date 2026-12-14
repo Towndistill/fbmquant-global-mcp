@@ -1,8 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.fbmquant/global-real-estate",
   "title": "FBMQuant Global Real Estate Quant MCP",
-  "description": "Official US, Singapore, and UK housing market benchmarks (195 markets), batch screening, and deterministic Buy-vs-Rent / Stamp-Duty / Negotiation underwriting.",
+  "description": "Official US, SG & UK real estate data (195 markets), batch screening, and tax/bid underwriting.",
   "version": "2.0.0",
   "websiteUrl": "https://fbmquant.com/agents",
   "repository": {
