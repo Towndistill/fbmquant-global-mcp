@@ -15,6 +15,7 @@
   <a href="https://fbmquant.com"><img src="https://img.shields.io/badge/Website-fbmquant.com-091b32?style=flat-square&labelColor=e4c078" alt="FBMQuant Global" /></a>&nbsp;
   <a href="https://fbmquant.com/agents"><img src="https://img.shields.io/badge/Remote_MCP-Streamable_HTTP-091b32?style=flat-square&labelColor=e4c078" alt="Hosted Remote MCP" /></a>&nbsp;
   <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=fbmquant"><img src="https://img.shields.io/badge/MCP_Registry-com.fbmquant-091b32?style=flat-square&labelColor=e4c078" alt="Official MCP Registry" /></a>&nbsp;
+  <a href="https://glama.ai/mcp/connectors/com.fbmquant/global-real-estate"><img src="https://glama.ai/mcp/connectors/com.fbmquant/global-real-estate/badges/score.svg" alt="Glama MCP Connector Score" /></a>&nbsp;
   <a href="https://fbmquant.com/api/v1/openapi.json"><img src="https://img.shields.io/badge/OpenAPI-3.1-091b32?style=flat-square&labelColor=e4c078" alt="OpenAPI 3.1" /></a>&nbsp;
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-091b32?style=flat-square&labelColor=e4c078" alt="MIT License" /></a>
 </p>
@@ -145,6 +146,17 @@ curl -s -X POST https://fbmquant.com/api/mcp \
 # Query REST multi-factor screener
 curl -s "https://fbmquant.com/api/v1/screen?country=uk&sort_by=yield_desc&limit=5" | jq '.results'
 ```
+
+---
+
+## Try Online via Glama MCP Directory
+
+You can browse all 8 tools, inspect live health & uptime telemetry, and test `https://fbmquant.com/api/mcp` directly in your browser using Glama's [MCP Inspector](https://glama.ai/mcp/inspector):
+
+[![FBMQuant Global Real Estate Quant MCP connector](https://glama.ai/mcp/connectors/com.fbmquant/global-real-estate/badges/score.svg)](https://glama.ai/mcp/connectors/com.fbmquant/global-real-estate)
+
+- Live Glama Connector: [glama.ai/mcp/connectors/com.fbmquant/global-real-estate](https://glama.ai/mcp/connectors/com.fbmquant/global-real-estate)
+- Glama Server Listing: [glama.ai/mcp/servers/@Towndistill/fbmquant-global-mcp](https://glama.ai/mcp/servers/@Towndistill/fbmquant-global-mcp)
 
 ---
 
