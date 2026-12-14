@@ -14,6 +14,7 @@
 <p align="center">
   <a href="https://fbmquant.com"><img src="https://img.shields.io/badge/Website-fbmquant.com-091b32?style=flat-square&labelColor=e4c078" alt="FBMQuant Global" /></a>&nbsp;
   <a href="https://fbmquant.com/agents"><img src="https://img.shields.io/badge/Remote_MCP-Streamable_HTTP-091b32?style=flat-square&labelColor=e4c078" alt="Hosted Remote MCP" /></a>&nbsp;
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=fbmquant"><img src="https://img.shields.io/badge/MCP_Registry-com.fbmquant-091b32?style=flat-square&labelColor=e4c078" alt="Official MCP Registry" /></a>&nbsp;
   <a href="https://fbmquant.com/api/v1/openapi.json"><img src="https://img.shields.io/badge/OpenAPI-3.1-091b32?style=flat-square&labelColor=e4c078" alt="OpenAPI 3.1" /></a>&nbsp;
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-091b32?style=flat-square&labelColor=e4c078" alt="MIT License" /></a>
 </p>
@@ -53,14 +54,14 @@ Paste into **Claude.ai / Claude Desktop (Connectors)**, **Cursor** (`.cursor/mcp
 
 ### Alternative: Zero-Dependency Local `stdio` Bridge (Node 20+)
 
-For legacy `stdio`-only clients, clone this repository and point your client to `index.mjs` (zero `npm install` required; proxies JSON-RPC calls over HTTPS to `https://fbmquant.com/api/mcp`):
+For legacy `stdio`-only clients, run directly from GitHub with `npx` (no manual clone needed) or clone this repo and invoke `index.mjs` locally — requests are forwarded sequentially in strict FIFO order to `https://fbmquant.com/api/mcp`:
 
 ```json
 {
   "mcpServers": {
     "fbmquant-global": {
-      "command": "node",
-      "args": ["/path/to/fbmquant-global-mcp/index.mjs"],
+      "command": "npx",
+      "args": ["-y", "github:Towndistill/fbmquant-global-mcp"],
       "env": {
         "FBMQUANT_MCP_URL": "https://fbmquant.com/api/mcp",
         "FBMQUANT_API_KEY": "YOUR_PERSONAL_MCP_TOKEN_OPTIONAL"
@@ -82,7 +83,7 @@ See [`examples/`](./examples/) for ready-to-paste client configs and real-world 
 | `analyze_listing_url` | **Negotiation Memo** | Parse a Zillow, Redfin, Rightmove, Zoopla, PropertyGuru, or 99.co listing URL **strictly locally** (zero scraping, zero outbound fetch), auto-match the official market, and return an opening bid, target close, walk-away ceiling, and talking points. |
 | `run_deal_stress_test` | **Deterministic Referee** | Binary-search breakeven Max Offer and multi-year Buy-vs-Rent wealth comparison with exact local stamp duties, PMI, DTI/MAS TDSR/MSR, and 99Y lease-decay penalties. |
 | `run_sensitivity_matrix` | **Negotiation Matrix** | Generate up to a 4×4 Interest Rate × Bid Discount negotiation grid in a single call with walk-away breakeven thresholds. |
-| `compare_markets` | **Cross-Border** | Side-by-side comparison of 2–4 markets (e.g., Austin vs. Manchester vs. Singapore Tampines) across yields, supply regimes, overvaluation, and entry stamp-duty friction. |
+| `compare_markets` | **Cross-Border** | Side-by-side comparison of 2–3 markets on the public tier (or up to 4 markets with a free Personal MCP Token / Seat Key), e.g., Austin vs. Manchester vs. Singapore Tampines, across yields, supply regimes, overvaluation, and entry stamp-duty friction. |
 | `get_liquidity_valuation` | **Market Anchors** | Valuation anchor (overvaluation %, official gross rent yield, net cap rate vs. 10Y sovereign yield), liquidity regime, and localized tax/financing rules. |
 | `get_market_pulse` | **Official Calendar** | True native-frequency (`weekly` or `monthly`) transaction, price, and inventory pulse calendar with statutory attribution. |
 | `list_markets` | **Directory** | Search and paginate across `us`, `us-zip`, `sg`, and `uk` markets. |
@@ -108,9 +109,9 @@ See [`examples/`](./examples/) for ready-to-paste client configs and real-world 
 
 | Tier | Credential | Throughput | Scope |
 | :--- | :--- | :--- | :--- |
-| **Public Evaluation** | None | `20 MCP` / `30 REST` req/min | Latest 4 pulse periods · Top 10 screener rows · Milestone wealth years |
-| **Free Member Token** | Signed HMAC Bearer (`fbmq_u1.*`) via [fbmquant.com/agents](https://fbmquant.com/agents) | `120 MCP` / `180 REST` req/min | Full pulse history · 30 screener rows · Full annual wealth trajectory |
-| **Commercial API / MCP Seat** | Dedicated Seat Key (`$49–$199/mo`) | `240 req/min` | Full history · 50 screener rows · Commercial attribution & team SLA |
+| **Public Evaluation** | None | `20 MCP` / `30 REST` req/min | Latest 4 pulse periods · Top 10 screener rows · Compare up to 3 markets · Milestone wealth years |
+| **Free Member Token** | Signed HMAC Bearer (`fbmq_u1.*`) via [fbmquant.com/agents](https://fbmquant.com/agents) | `120 MCP` / `180 REST` req/min | Full pulse history · 30 screener rows · Compare up to 4 markets · Full annual wealth trajectory |
+| **Commercial API / MCP Seat** | Dedicated Seat Key (`$49–$199/mo`) | `240 req/min` | Full history · 50 screener rows · Compare up to 4 markets · Commercial attribution & team SLA |
 
 - **Fail-Closed Auth**: Invalid, tampered, or expired Bearer / `X-API-Key` credentials immediately return `HTTP 401` (JSON-RPC `-32001`).
 - **Zero-PII Signed Tokens**: Personal tokens carry only an opaque hashed subject ID and 90-day expiry — never email addresses or web session secrets.

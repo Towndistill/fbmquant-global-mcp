@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "fbmquant-global": {
-      "command": "node",
-      "args": ["/path/to/fbmquant-global-mcp/index.mjs"],
+      "command": "npx",
+      "args": ["-y", "github:Towndistill/fbmquant-global-mcp"],
       "env": {
         "FBMQUANT_MCP_URL": "https://fbmquant.com/api/mcp",
         "FBMQUANT_API_KEY": "YOUR_PERSONAL_MCP_TOKEN_OPTIONAL"

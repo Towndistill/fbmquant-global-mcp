@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 /**
- * FBMQuant Global MCP Server — Zero-Dependency Stdio-to-Streamable-HTTP Bridge (v2.0.0)
+ * FBMQuant Global MCP Server — Zero-Dependency Stdio-to-Streamable-HTTP Bridge (v2.0.1)
  *
  * Bridges stdio-only MCP clients (Claude Desktop, Cursor, Antigravity, Windsurf)
  * directly to FBMQuant Global's Hosted Remote MCP server (https://fbmquant.com/api/mcp),
  * exposing all 8 deterministic quant underwriting & screening tools + 4 native prompts.
+ *
+ * Requests are processed in strict FIFO sequential order so pipelined JSON-RPC frames
+ * never return out of order.
  *
  * Environment variables:
  *   FBMQUANT_MCP_URL   Override remote MCP URL (default: https://fbmquant.com/api/mcp)
@@ -18,6 +21,9 @@ const DEFAULT_BASE = (process.env.FBMQUANT_API_BASE || "https://fbmquant.com").r
 const REMOTE_MCP_URL = (process.env.FBMQUANT_MCP_URL || `${DEFAULT_BASE}/api/mcp`).trim();
 const API_KEY = (process.env.FBMQUANT_API_KEY || "").trim();
 const REQUEST_TIMEOUT_MS = 20_000;
+const DEFAULT_PROTOCOL_VERSION = "2025-06-18";
+
+let negotiatedProtocolVersion = DEFAULT_PROTOCOL_VERSION;
 
 function writeLine(payload) {
   process.stdout.write(`${JSON.stringify(payload)}\n`);
@@ -30,8 +36,9 @@ function sendError(id, code, message) {
 async function forwardToRemoteMcp(msg) {
   const headers = {
     "Content-Type": "application/json",
-    Accept: "application/json",
-    "User-Agent": "fbmquant-global-mcp-bridge/2.0.0",
+    Accept: "application/json, text/event-stream",
+    "MCP-Protocol-Version": negotiatedProtocolVersion,
+    "User-Agent": "fbmquant-global-mcp-bridge/2.0.1",
   };
   if (API_KEY) {
     headers.Authorization = `Bearer ${API_KEY}`;
@@ -74,15 +81,22 @@ async function forwardToRemoteMcp(msg) {
       };
     }
 
+    if (
+      msg.method === "initialize" &&
+      parsed &&
+      parsed.result &&
+      typeof parsed.result.protocolVersion === "string"
+    ) {
+      negotiatedProtocolVersion = parsed.result.protocolVersion;
+    }
+
     return parsed;
   } finally {
     clearTimeout(timer);
   }
 }
 
-const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
-
-rl.on("line", async (line) => {
+async function processLine(line) {
   const trimmed = line.trim();
   if (!trimmed) return;
 
@@ -111,4 +125,12 @@ rl.on("line", async (line) => {
         : "Failed to reach FBMQuant Global MCP endpoint.";
     sendError(msg.id ?? null, -32000, reason);
   }
+}
+
+// Strict FIFO queue preserves exact request -> response ordering for pipelined stdio frames
+let sequentialQueue = Promise.resolve();
+const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+
+rl.on("line", (line) => {
+  sequentialQueue = sequentialQueue.then(() => processLine(line));
 });
