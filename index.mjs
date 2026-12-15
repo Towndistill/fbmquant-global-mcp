@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * FBMQuant Global MCP Server — Zero-Dependency Stdio-to-Streamable-HTTP Bridge (v2.0.2)
+ * FBMQuant Global MCP Server — Zero-Dependency Stdio-to-Streamable-HTTP Bridge (v2.1.0)
  *
  * Bridges stdio-only MCP clients (Claude Desktop, Cursor, Antigravity, Windsurf)
  * directly to FBMQuant Global's Hosted Remote MCP server (https://fbmquant.com/api/mcp),
- * exposing all 8 deterministic quant underwriting & screening tools + 4 native prompts.
+ * exposing all 10 deterministic quant underwriting, distress radar & screening tools + 4 native prompts.
  *
  * Requests are processed in strict FIFO sequential order so pipelined JSON-RPC frames
  * never return out of order.
@@ -38,7 +38,7 @@ async function forwardToRemoteMcp(msg) {
     "Content-Type": "application/json",
     Accept: "application/json, text/event-stream",
     "MCP-Protocol-Version": negotiatedProtocolVersion,
-    "User-Agent": "fbmquant-global-mcp-bridge/2.0.2",
+    "User-Agent": "fbmquant-global-mcp-bridge/2.1.0",
   };
   if (API_KEY) {
     headers.Authorization = `Bearer ${API_KEY}`;

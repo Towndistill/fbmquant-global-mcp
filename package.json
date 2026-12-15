@@ -1,7 +1,7 @@
 {
   "name": "@fbmquant/global-mcp",
-  "version": "2.0.2",
-  "description": "FBMQuant Global MCP Server — Hosted Remote MCP (https://fbmquant.com/api/mcp) & zero-dependency stdio bridge for US, Singapore, and UK official real estate benchmarks and deterministic underwriting.",
+  "version": "2.1.0",
+  "description": "FBMQuant Global MCP Server — Hosted Remote MCP (https://fbmquant.com/api/mcp) & zero-dependency stdio bridge for 195 US, SG & UK markets, distress radar, and 4-role family underwriting.",
   "type": "module",
   "homepage": "https://fbmquant.com/agents",
   "repository": {
