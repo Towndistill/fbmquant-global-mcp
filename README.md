@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="https://fbmquant.com"><img src="https://img.shields.io/badge/Website-fbmquant.com-091b32?style=flat-square&labelColor=e4c078" alt="FBMQuant Global" /></a>&nbsp;
+  <a href="https://chromewebstore.google.com/detail/ojaofahfmjodehpcibiapipahiekmfih"><img src="https://img.shields.io/badge/Chrome_Extension-Live_on_CWS-091b32?style=flat-square&labelColor=e4c078" alt="Chrome Web Store Extension" /></a>&nbsp;
   <a href="https://fbmquant.com/agents"><img src="https://img.shields.io/badge/Remote_MCP-Streamable_HTTP-091b32?style=flat-square&labelColor=e4c078" alt="Hosted Remote MCP" /></a>&nbsp;
   <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=fbmquant"><img src="https://img.shields.io/badge/MCP_Registry-com.fbmquant-091b32?style=flat-square&labelColor=e4c078" alt="Official MCP Registry" /></a>&nbsp;
   <a href="https://glama.ai/mcp/connectors/com.fbmquant/global-real-estate"><img src="https://glama.ai/mcp/connectors/com.fbmquant/global-real-estate/badges/score.svg" alt="Glama MCP Connector Score" /></a>&nbsp;
@@ -170,6 +171,7 @@ You can browse all 10 tools, inspect live health & uptime telemetry, and test `h
 ## Ecosystem & Related Links
 
 - 🌐 **FBMQuant Global Web Platform**: [https://fbmquant.com](https://fbmquant.com)
+- 🧩 **Official Chrome Extension (Live on CWS)**: [Install FBMQuant Real Estate Quant Referee](https://chromewebstore.google.com/detail/ojaofahfmjodehpcibiapipahiekmfih)
 - 🤖 **Agent Portal & Free Token Issuer**: [https://fbmquant.com/agents](https://fbmquant.com/agents)
 - 🔌 **OpenAPI 3.1 Specification**: [https://fbmquant.com/api/v1/openapi.json](https://fbmquant.com/api/v1/openapi.json)
 - 🇨🇳 **China Market Edition (中文楼市量化)**: [https://www.fbmquant.cn](https://www.fbmquant.cn) · [`Towndistill/fbmquant-cli`](https://github.com/Towndistill/fbmquant-cli)
