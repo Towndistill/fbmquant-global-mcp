@@ -7,8 +7,8 @@
 <h1 align="center">FBMQuant Global MCP Server</h1>
 
 <p align="center">
-  <strong>The Independent Quantitative Referee for Global Real Estate AI Agents</strong><br/>
-  100% Official Public Data · Deterministic Stamp-Duty &amp; Max-Offer Engine · US, Singapore &amp; UK (195 Live Markets)
+  <strong>Official Public Housing Data &amp; Benchmark MCP Server for AI Agents</strong><br/>
+  100% Official Public Data · Regional Buy-vs-Rent Cost Models · US, Singapore &amp; UK (195 Markets)
 </p>
 
 <p align="center">
@@ -25,12 +25,12 @@
 
 ## Why FBMQuant Global MCP?
 
-Most real estate tools are locked to a single country, built for manual clicking, or rely on fragile listing scraping. **FBMQuant Global** gives AI Agents (**Claude**, **Cursor**, **Antigravity**, **Windsurf**, **ChatGPT MCP**) a **single cross-border schema** and a **zero-hallucination deterministic underwriting engine**:
+Most housing datasets are fragmented by country, locked in raw CSVs, or hard for AI agents to normalize. **FBMQuant Global** gives AI Agents (**Claude**, **Cursor**, **Antigravity**, **Windsurf**, **ChatGPT MCP**) a **single cross-border public data schema** and a **deterministic regional cost-comparison engine**:
 
 - **Zero-Install Hosted Remote MCP**: Connect in 10 seconds via `https://fbmquant.com/api/mcp` (Streamable HTTP JSON-RPC 2.0) — or use the included zero-dependency Node 20+ `stdio` bridge.
-- **Batch Market Screening in 1 Call**: Filter and rank all **195 live markets** (50 US Metros + 80 US ZIPs + 26 Singapore HDB Towns + 39 UK Cities & London Boroughs) by buyer leverage, YoY price change, Months of Supply, overvaluation %, and official gross rent yield.
-- **Zero-Hallucination Tax & Bid Math**: LLMs routinely miscalculate progressive stamp duties and amortization. Our engine computes exact **US 30Y fixed / PMI / HOA**, **Singapore IRAS BSD & ABSD (0–60%) / MAS TDSR & MSR / 99-Year Lease Decay**, **England & Wales HMRC SDLT (+5%/+7%)**, and **Scotland LBTT (+8% ADS)** with binary-search walk-away pricing.
-- **100% Official Public Data · Zero Listing Scraping**: Powered exclusively by Redfin AWS S3 open datasets, Federal Reserve FRED (`MORTGAGE30US`, `DGS10`, `DRSFRMACBS`, `CORSFRMACBS`), US Census SAIPE, US HUD FY 2026 SAFMR, Singapore `data.gov.sg` HDB Resale & Rentals, UK HM Land Registry UK HPI (OGL v3.0), UK ONS ASHE & PIPR (OGL v3.0), and UK Ministry of Justice Mortgage & Landlord Possession Statistics (OGL v3.0).
+- **Batch Market Screening in 1 Call**: Filter and rank all **195 indexed markets** (50 US Metros + 80 US ZIPs + 26 Singapore HDB Towns + 39 UK Cities & London Boroughs) by supply balance, YoY price change, Months of Supply, price-to-income ratios, and official gross rent yield.
+- **Deterministic Multi-Year Cost Modeling**: Compute consistent multi-year Buy-vs-Rent carrying-cost trajectories across **US**, **Singapore**, and **UK** regional reference benchmarks without LLM arithmetic drift.
+- **100% Official Public Data Sources**: Powered exclusively by Redfin AWS S3 open datasets, Federal Reserve FRED (`MORTGAGE30US`, `DGS10`, `DRSFRMACBS`, `CORSFRMACBS`), US Census SAIPE, US HUD FY 2026 SAFMR, Singapore `data.gov.sg` HDB Resale & Rentals, UK HM Land Registry UK HPI (OGL v3.0), UK ONS ASHE & PIPR (OGL v3.0), and UK Ministry of Justice Mortgage & Landlord Possession Statistics (OGL v3.0).
 
 ---
 
@@ -82,9 +82,9 @@ See [`examples/`](./examples/) for ready-to-paste client configs and real-world 
 | Tool | Category | What It Does |
 | :--- | :--- | :--- |
 | `screen_markets` | **Batch Screener** | Filter & rank all 195 US, Singapore, and UK markets in 1 call by buyer leverage score, YoY change, Months of Supply, price drops, overvaluation %, and official gross rent yield. |
-| `analyze_listing_url` | **Negotiation Memo** | Parse a Zillow, Redfin, Rightmove, Zoopla, PropertyGuru, or 99.co listing URL **strictly locally** (zero scraping, zero outbound fetch), auto-match the official market, and return an opening bid, target close, walk-away ceiling, and talking points. |
-| `run_deal_stress_test` | **Deterministic Referee** | Binary-search breakeven Max Offer and multi-year Buy-vs-Rent wealth comparison with exact local stamp duties, PMI, DTI/MAS TDSR/MSR, and 99Y lease-decay penalties. |
-| `run_sensitivity_matrix` | **Negotiation Matrix** | Generate up to a 4×4 Interest Rate × Bid Discount negotiation grid in a single call with walk-away breakeven thresholds. |
+| `analyze_listing_url` | **Benchmark Matcher** | Parse a supported property listing URL **strictly locally as a string** (zero outbound webpage fetch), auto-match the official benchmark area, and return local medians, supply stats, and Buy-vs-Rent cost references. |
+| `run_deal_stress_test` | **Buy-vs-Rent Model** | Deterministic multi-year Buy-vs-Rent carrying-cost and breakeven price comparison across US, Singapore, and UK regional housing parameters. |
+| `run_sensitivity_matrix` | **Sensitivity Table** | Generate up to a 4×4 Interest Rate × Purchase Price sensitivity table in a single call with monthly carry and 10-year cost difference outputs. |
 | `run_family_decision_advisor` | **4-Role Household Model** | Panoramic household decision model for **prospective buyers**, **2022–23 peak underwater holders**, **low-rate equity-locked owners**, and **sell-old-buy-new trade-up families** — with Pure Finance vs. Family Stability dual lens, 5 hard safety redlines, monthly cashflow ledger, and prepayment vs. sovereign yield arbitrage. |
 | `get_distress_radar` | **Leading Credit Radar** | Statutory cross-border Mortgage Distress & Foreclosure Leading Radar: Federal Reserve FRED single-family delinquency & charge-off trends, UK Ministry of Justice County Court mortgage & landlord possession claims (OGL v3.0), and Singapore HDB `<65Y` remaining-lease credit buffer. |
 | `compare_markets` | **Cross-Border** | Side-by-side comparison of 2–3 markets on the public tier (or up to 4 markets with a free Personal MCP Token / Seat Key), e.g., Austin vs. Manchester vs. Singapore Tampines, across yields, supply regimes, overvaluation, and entry stamp-duty friction. |
@@ -98,8 +98,8 @@ See [`examples/`](./examples/) for ready-to-paste client configs and real-world 
 
 ## Example Prompts to Try Right Away
 
-1. **Buyer Negotiation Memo**:
-   > *"Use FBMQuant Global MCP to run `analyze_listing_url` on `https://www.redfin.com/TX/Austin/example-78704/home/123` with ask price \$750,000, then run a 3×4 `run_sensitivity_matrix` and draft a concise buyer-agent negotiation email."*
+1. **Property Benchmark Comparison**:
+   > *"Use FBMQuant Global MCP to run `analyze_listing_url` on a US Austin 78704 listing URL with asking price \$750,000, then run a 3×4 `run_sensitivity_matrix` and summarize the official area medians and 10-year Buy-vs-Rent cost table."*
 2. **US Buyer's Market Screen**:
    > *"Call `screen_markets(country='us', max_price=550000, min_months_of_supply=5.5, limit=10)`, then `compare_markets` on the top 3 results highlighting official gross rent yield and overvaluation."*
 3. **UK Buy-to-Let England vs. Scotland Audit**:
@@ -171,7 +171,7 @@ You can browse all 10 tools, inspect live health & uptime telemetry, and test `h
 ## Ecosystem & Related Links
 
 - 🌐 **FBMQuant Global Web Platform**: [https://fbmquant.com](https://fbmquant.com)
-- 🧩 **Official Chrome Extension (Live on CWS)**: [Install FBMQuant Real Estate Quant Referee](https://chromewebstore.google.com/detail/ojaofahfmjodehpcibiapipahiekmfih)
+- 🧩 **Official Chrome Extension (Live on CWS)**: [Install FBMQuant Global Chrome Extension](https://chromewebstore.google.com/detail/ojaofahfmjodehpcibiapipahiekmfih)
 - 🤖 **Agent Portal & Free Token Issuer**: [https://fbmquant.com/agents](https://fbmquant.com/agents)
 - 🔌 **OpenAPI 3.1 Specification**: [https://fbmquant.com/api/v1/openapi.json](https://fbmquant.com/api/v1/openapi.json)
 - 🇨🇳 **China Market Edition (中文楼市量化)**: [https://www.fbmquant.cn](https://www.fbmquant.cn) · [`Towndistill/fbmquant-cli`](https://github.com/Towndistill/fbmquant-cli)
@@ -181,5 +181,5 @@ You can browse all 10 tools, inspect live health & uptime telemetry, and test `h
 ## Disclaimer & License
 
 - Client bridge code in this repository is open-sourced under the **[MIT License](./LICENSE)**.
-- Benchmark datasets returned by `https://fbmquant.com/api/mcp` and `/api/v1/*` are governed by [FBMQuant Global Terms of Use](https://fbmquant.com/terms). Quantitative outputs are for analytical and educational decision support only — not licensed financial, tax, legal, or mortgage advice.
+- Benchmark datasets returned by `https://fbmquant.com/api/mcp` and `/api/v1/*` are governed by [FBMQuant Global Terms of Use](https://fbmquant.com/terms). Statistical outputs are for informational and research reference only — not licensed financial, investment, accounting, legal, or brokerage advice.
 - UK benchmarks contain HM Land Registry, Office for National Statistics, and Ministry of Justice data © Crown copyright and database right 2026 (Open Government Licence v3.0).
